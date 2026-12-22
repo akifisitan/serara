@@ -10,6 +10,7 @@ public static class WinServerConfluenceRegistrations
     {
         services
             .AddOptions<ConfluenceHttpClientFactoryOptions>()
+            .BindConfiguration($"ConfluenceOptions:{nameof(ConfluenceHttpClientFactoryOptions)}")
             .WithValidator<
                 ConfluenceHttpClientFactoryOptions,
                 ConfluenceHttpClientFactoryOptionsValidator

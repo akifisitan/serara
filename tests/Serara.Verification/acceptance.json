@@ -1,0 +1,1589 @@
+[
+  {
+    "Id": "SRCH-01",
+    "Profile": "smoke",
+    "PassCondition": "Landing offers New search, active and completed sessions, editable history and on-screen rerun.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-003",
+        "Check": "Rerun after restart"
+      },
+      {
+        "Scenario": "SRCH-005",
+        "Check": "Retain the five newest completed sessions"
+      },
+      {
+        "Scenario": "SRCH-006",
+        "Check": "Stale rerun preserves the active search"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Edit usable history from Search landing"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-02",
+    "Profile": "full",
+    "PassCondition": "V2 history persists across restart, leaves legacy bytes intact and offers rerun.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-003",
+        "Check": "Persist search history"
+      },
+      {
+        "Scenario": "SRCH-003",
+        "Check": "Rerun after restart"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-03",
+    "Profile": "full",
+    "PassCondition": "Unavailable history choices retain surviving fields, flag staleness and require repair even on rerun.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-003",
+        "Check": "Rerun after restart"
+      },
+      {
+        "Scenario": "SRCH-006",
+        "Check": "Choose a replacement application without submitting"
+      },
+      {
+        "Scenario": "SRCH-006",
+        "Check": "Correct stale servers while a search runs"
+      },
+      {
+        "Scenario": "SRCH-006",
+        "Check": "Apply surviving server selection"
+      },
+      {
+        "Scenario": "SRCH-006",
+        "Check": "Stale rerun preserves the active search"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-04",
+    "Profile": "full",
+    "PassCondition": "Draft while a search runs, confirm or withdraw replacement and wait for cancellation before starting another.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-006",
+        "Check": "Confirm replacement"
+      },
+      {
+        "Scenario": "SRCH-006",
+        "Check": "Withdraw replacement"
+      },
+      {
+        "Scenario": "SRCH-007",
+        "Check": "Accepted replacement waits for drain"
+      },
+      {
+        "Scenario": "SRCH-007",
+        "Check": "Accepted replacement runs after drain"
+      },
+      {
+        "Scenario": "SRCH-007",
+        "Check": "Retain cancelled original alongside replacement"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-05",
+    "Profile": "full",
+    "PassCondition": "Stream the first matches discovered by concurrent workers in admission order, with stable highlights, actionable results, counts, elapsed time and reasons.",
+    "Evidence": [
+      {
+        "Scenario": "STR-003",
+        "Check": "Cancel with partial results"
+      },
+      {
+        "Scenario": "SRCH-008",
+        "Check": "Stream counts and elapsed time while held"
+      },
+      {
+        "Scenario": "SRCH-008",
+        "Check": "Preserve highlight and selection across streamed append"
+      },
+      {
+        "Scenario": "SRCH-008",
+        "Check": "Dispatch the streamed selection"
+      }
+    ],
+    "Gap": "The terminal establishes counts, elapsed time, highlight and dispatch. Admission order requires the same-build held-file contract."
+  },
+  {
+    "Id": "SRCH-06",
+    "Profile": "full",
+    "PassCondition": "A genuine error displays a reason and retains valid partial matches.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Fail with partial results"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-07",
+    "Profile": "full",
+    "PassCondition": "Successful, failed and cancelled sessions support filtering, open and rerun without mutating the execution snapshot.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Fail with partial results"
+      },
+      {
+        "Scenario": "SRCH-003",
+        "Check": "Rerun after restart"
+      },
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Filter failed results"
+      },
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Open hidden failed-search selections"
+      },
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Rerun failed search"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Filter and open a cancelled search result"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Cancel search from Help"
+      },
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Preserve prior execution snapshot across result actions and rerun"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Reopen the completed snapshot after filtering, dispatch and rerun"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Reopen the cancelled snapshot after filtering, dispatch and rerun"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-08",
+    "Profile": "full",
+    "PassCondition": "Parallel discoveries saturate the default 50-result cap successfully and display the configured limit and narrowing advice.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-002",
+        "Check": "Saturate the default search limit"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-09",
+    "Profile": "smoke",
+    "PassCondition": "Repeated matching lines in one log and one matching archive entry count as actionable results.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Complete the fixture search"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-10",
+    "Profile": "contract",
+    "PassCondition": "Positive configurable limit covers 1, N−1, N, N+1, unique members, repeated lines, multiple ZIP entries, immediate stop and safe drain.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-002",
+        "Check": "Saturate the default search limit"
+      }
+    ],
+    "Gap": "Unit test execution is separate. Audit exact coverage in SearchTests.cs."
+  },
+  {
+    "Id": "SRCH-11",
+    "Profile": "contract",
+    "PassCondition": "Search limit has no form override and remains independent from file and ZIP stopping.",
+    "Evidence": [],
+    "Gap": "No mapped evidence establishes form and file/ZIP option independence."
+  },
+  {
+    "Id": "SRCH-12",
+    "Profile": "full",
+    "PassCondition": "Default five-session retention and individual or bulk close leave history available.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-005",
+        "Check": "Retain the five newest completed sessions"
+      },
+      {
+        "Scenario": "SRCH-005",
+        "Check": "Close one session"
+      },
+      {
+        "Scenario": "SRCH-005",
+        "Check": "Clear completed sessions"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-13",
+    "Profile": "contract",
+    "PassCondition": "Configured retention evicts oldest eligible session and protects displayed and running sessions until departure. Result-budget logic is removed.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "SEL-01",
+    "Profile": "smoke",
+    "PassCondition": "Case-insensitive server filtering preserves hidden selections and reports matching, total, selected and hidden counts.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Filter selected results by server"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SEL-02",
+    "Profile": "full",
+    "PassCondition": "Filter matches filenames, path, application and server; Explorer matches only entry names. Native edit keys and paste work.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Filter search by application and path"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Filter selected results by server"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Filter and open a cancelled search result"
+      },
+      {
+        "Scenario": "EXP-004",
+        "Check": "Explorer filter excludes parent path matches"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Paste a Unicode filename into the Search filter"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SEL-03",
+    "Profile": "full",
+    "PassCondition": "A filtered highlight retains identity, falls back to first match and restores identity after clear unless navigation intervened.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "SEL-04",
+    "Profile": "contract",
+    "PassCondition": "Tab variants toggle and move, Shift ranges extend and contract around one anchor, preserving prior selections; ordinary keys end range.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Contract a selection range"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Extend and contract page ranges, then toggle in both directions"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SEL-05",
+    "Profile": "full",
+    "PassCondition": "Alt+A toggles eligible visible matches including partial selection, arrivals remain unselected and Alt+X clears hidden selections.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Toggle only visible results"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Clear hidden search selections"
+      },
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Contract a selection range"
+      },
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Filter failed results"
+      },
+      {
+        "Scenario": "SRCH-008",
+        "Check": "Preserve highlight and selection across streamed append"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SEL-06",
+    "Profile": "full",
+    "PassCondition": "Enter activates hidden selections or the highlight; ordinary tables stop at boundaries and dialogs wrap.",
+    "Evidence": [
+      {
+        "Scenario": "SRCH-004",
+        "Check": "Open hidden failed-search selections"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Filter and open a cancelled search result"
+      },
+      {
+        "Scenario": "FRM-003",
+        "Check": "Wrap application picker at its first row"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Stop navigation at both Search table boundaries"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "EXP-01",
+    "Profile": "full",
+    "PassCondition": "Application, server and Live/Archive selection lead to a browsable Live directory.",
+    "Evidence": [
+      {
+        "Scenario": "EXP-001",
+        "Check": "Choose application"
+      },
+      {
+        "Scenario": "EXP-001",
+        "Check": "Choose server"
+      },
+      {
+        "Scenario": "EXP-001",
+        "Check": "Choose source"
+      },
+      {
+        "Scenario": "EXP-001",
+        "Check": "Open Live"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "EXP-02",
+    "Profile": "full",
+    "PassCondition": "Directory breadcrumbs, per-directory filter/scroll/selection, parent through filters and provider-root limits survive navigation; Enter on directories wins and bulk selection skips them.",
+    "Evidence": [
+      {
+        "Scenario": "EXP-004",
+        "Check": "Bulk selection skips directories"
+      },
+      {
+        "Scenario": "EXP-004",
+        "Check": "Directory activation takes precedence over selected files"
+      },
+      {
+        "Scenario": "EXP-004",
+        "Check": "Parent remains available through a filter"
+      },
+      {
+        "Scenario": "EXP-004",
+        "Check": "Restore parent filter and selected files"
+      },
+      {
+        "Scenario": "EXP-004",
+        "Check": "Restore child filter after reentry"
+      },
+      {
+        "Scenario": "EXP-005",
+        "Check": "Provider root excludes its parent"
+      },
+      {
+        "Scenario": "EXP-005",
+        "Check": "Restore a scrolled directory viewport"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "EXP-03",
+    "Profile": "full",
+    "PassCondition": "In-flight enumeration retains the listing and shows destination; cancel and workspace switching preserve state and returning does not refresh.",
+    "Evidence": [
+      {
+        "Scenario": "EXP-004",
+        "Check": "Switching back does not refresh the directory"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Loading retains the listing and shows its destination"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Escape cancels enumeration before closing details"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Directory progress stays visible in Search before ok"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Returning during the same load preserves Explorer state"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "EXP-04",
+    "Profile": "full",
+    "PassCondition": "Failed refresh retains stale entries and reason, then retries and clears the stale state.",
+    "Evidence": [
+      {
+        "Scenario": "EXP-002",
+        "Check": "Failed refresh"
+      },
+      {
+        "Scenario": "EXP-002",
+        "Check": "Retry refresh"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "EXP-05",
+    "Profile": "full",
+    "PassCondition": "Escape closes details while preserving the directory.",
+    "Evidence": [
+      {
+        "Scenario": "EXP-001",
+        "Check": "Escape with details open"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "EXP-06",
+    "Profile": "full",
+    "PassCondition": "Escape priority is modal, load, details, filter, parent, source, server, application and root; searches and the app remain active.",
+    "Evidence": [
+      {
+        "Scenario": "EXP-001",
+        "Check": "Escape with details open"
+      },
+      {
+        "Scenario": "EXP-004",
+        "Check": "Escape dismisses Help, details and filter before leaving the provider"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Escape cancels enumeration before closing details"
+      },
+      {
+        "Scenario": "LIF-012",
+        "Check": "Escape at workspace root leaves search active"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "OPEN-01",
+    "Profile": "full",
+    "PassCondition": "Editor and archive dispatch preserve exact structured arguments for fixture paths.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-001",
+        "Check": "Editor and archive arguments"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "OPEN-02",
+    "Profile": "full",
+    "PassCondition": "A matching ZIP entry materializes correct bytes and dispatches to the editor.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-002",
+        "Check": "Materialize and dispatch a ZIP entry"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "OPEN-03",
+    "Profile": "desktop",
+    "PassCondition": "Alt+O opens or selects the original location in Explorer. Compare owned file manager state with fixture identities.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "OPEN-04",
+    "Profile": "full",
+    "PassCondition": "Disappearing file is reported and retained for manual resubmission.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-001",
+        "Check": "Disappearing file"
+      },
+      {
+        "Scenario": "ACT-001",
+        "Check": "Failed selection retained"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "OPEN-05",
+    "Profile": "full",
+    "PassCondition": "Distinguish missing, denied, unavailable network, extraction, missing executable, launch error and cancellation; retain original and resolved path when known.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-001",
+        "Check": "Disappearing file"
+      },
+      {
+        "Scenario": "ACT-001",
+        "Check": "Missing file retains both paths"
+      },
+      {
+        "Scenario": "ACT-007",
+        "Check": "Access denied"
+      },
+      {
+        "Scenario": "ACT-007",
+        "Check": "Executable not found"
+      },
+      {
+        "Scenario": "ACT-007",
+        "Check": "Could not launch"
+      },
+      {
+        "Scenario": "ACT-007",
+        "Check": "Archive extraction failed"
+      },
+      {
+        "Scenario": "ACT-005",
+        "Check": "Cancel highlighted Activity operation"
+      },
+      {
+        "Scenario": "ACT-005",
+        "Check": "Cancel Activity batch"
+      },
+      {
+        "Scenario": "ACT-005",
+        "Check": "Cancelled queued file retains its original path"
+      }
+    ],
+    "Gap": "Network error categorization and unresolved-path display require the nonvisual contract."
+  },
+  {
+    "Id": "OPEN-06",
+    "Profile": "contract",
+    "PassCondition": "Pending/running source deduplication, shared configurable five slots, cancellation and shutdown produce no stale registrations.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-001",
+        "Check": "Clear finished Activity"
+      },
+      {
+        "Scenario": "STR-002",
+        "Check": "Saturate five file-operation slots"
+      },
+      {
+        "Scenario": "STR-002",
+        "Check": "Drain all queued dispatches"
+      },
+      {
+        "Scenario": "ACT-005",
+        "Check": "Cancel highlighted Activity operation"
+      },
+      {
+        "Scenario": "ACT-005",
+        "Check": "Cancel Activity batch"
+      },
+      {
+        "Scenario": "LIF-011",
+        "Check": "Drain overlapping work without dispatch"
+      }
+    ],
+    "Gap": "The terminal verifies saturation, cancellation and shutdown. Source deduplication and task registration are checked by the separate ActivityTests executable."
+  },
+  {
+    "Id": "OPEN-07",
+    "Profile": "full",
+    "PassCondition": "At configured threshold show confirmation with hidden count, focus Cancel, update queued/opening/finished states and cancel one or its batch; leave launched editors alone.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-003",
+        "Check": "Confirmation counts hidden files and defaults to Cancel"
+      },
+      {
+        "Scenario": "ACT-005",
+        "Check": "Cancel highlighted Activity operation"
+      },
+      {
+        "Scenario": "ACT-005",
+        "Check": "Cancel Activity batch"
+      },
+      {
+        "Scenario": "ACT-006",
+        "Check": "Launched editor survives file cancellation"
+      },
+      {
+        "Scenario": "ACT-006",
+        "Check": "Launched editor survives application shutdown"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "OPEN-08",
+    "Profile": "contract",
+    "PassCondition": "Retain active rows plus newest configurable 1000 finished rows and clear only finished.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-001",
+        "Check": "Clear finished Activity"
+      },
+      {
+        "Scenario": "ACT-003",
+        "Check": "Clear finished keeps queued and opening files"
+      },
+      {
+        "Scenario": "ACT-003",
+        "Check": "Keep the newest finished file at the configured limit"
+      }
+    ],
+    "Gap": "The configured limit and clearing active versus finished rows are covered here. The default limit requires same-build nonvisual contract evidence."
+  },
+  {
+    "Id": "FRM-01",
+    "Profile": "full",
+    "PassCondition": "Invalid submission focuses inline validation and correction preserves the draft.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-001",
+        "Check": "Submit incomplete draft"
+      },
+      {
+        "Scenario": "FRM-001",
+        "Check": "Correct application"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "FRM-02",
+    "Profile": "full",
+    "PassCondition": "Typed date and pattern defaults, blur validation and subsequent revalidation scroll the invalid field into view.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-005",
+        "Check": "Date validation appears on blur"
+      },
+      {
+        "Scenario": "FRM-005",
+        "Check": "Correct an invalid date before leaving its field"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Edit usable history from Search landing"
+      },
+      {
+        "Scenario": "FRM-005",
+        "Check": "Scroll the invalid field into view on Ctrl+Enter"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "FRM-03",
+    "Profile": "full",
+    "PassCondition": "Enter, Space, arrows and Tab variants reach the form controls without wrapping. Ctrl+Enter works where supported, and the form and Help explain navigation.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-003",
+        "Check": "Changing application resets servers and keeps the pattern"
+      },
+      {
+        "Scenario": "FRM-005",
+        "Check": "Scroll the invalid field into view on Ctrl+Enter"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach form submit at 80 × 24"
+      },
+      {
+        "Scenario": "FRM-005",
+        "Check": "Enter advances between date inputs"
+      },
+      {
+        "Scenario": "FRM-011",
+        "Check": "Arrow navigation stops at both form ends"
+      },
+      {
+        "Scenario": "FRM-011",
+        "Check": "Explain form navigation in contextual Help"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "FRM-04",
+    "Profile": "full",
+    "PassCondition": "Picker state survives workspace switching and Escape discards pending edits while Apply commits.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-003",
+        "Check": "Return to the server picker"
+      },
+      {
+        "Scenario": "FRM-003",
+        "Check": "Discard and apply picker changes"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "FRM-05",
+    "Profile": "full",
+    "PassCondition": "Small choices are inline and large choices filter instantly with wrapping; changing application resets server defaults while preserving unrelated values.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-003",
+        "Check": "Changing application resets servers and keeps the pattern"
+      },
+      {
+        "Scenario": "FRM-003",
+        "Check": "Show small strategy choices inline"
+      },
+      {
+        "Scenario": "FRM-003",
+        "Check": "Change strategy inline with arrow keys"
+      },
+      {
+        "Scenario": "FRM-003",
+        "Check": "Wrap application picker at its first row"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "FRM-06",
+    "Profile": "full",
+    "PassCondition": "Draft, ordinary dialogs, errors, filters, highlight, scroll, logical focus and caret survive workspace switches or fall back sensibly.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-003",
+        "Check": "Return to the server picker"
+      },
+      {
+        "Scenario": "FRM-005",
+        "Check": "Restore compact draft and logical focus"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Restore Search filter and highlight after switching workspaces"
+      },
+      {
+        "Scenario": "FRM-005",
+        "Check": "Restore the compact form viewport"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "FRM-07",
+    "Profile": "full",
+    "PassCondition": "The Search form and Search and Explorer pickers keep their anchors while validation or match counts change. The filter keeps accepting edits when matches return.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-011",
+        "Check": "Pattern error keeps form coordinates at 80 × 24"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Explorer · Choose application picker keeps its layout at 80 × 24"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Choose server picker keeps its layout at 80 × 24"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Choose application picker keeps its layout at 80 × 24"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Select servers picker keeps its layout at 80 × 24"
+      },
+      {
+        "Scenario": "FRM-011",
+        "Check": "Pattern error keeps form coordinates at 100 × 30"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Explorer · Choose application picker keeps its layout at 100 × 30"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Choose server picker keeps its layout at 100 × 30"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Choose application picker keeps its layout at 100 × 30"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Select servers picker keeps its layout at 100 × 30"
+      },
+      {
+        "Scenario": "FRM-011",
+        "Check": "Pattern error keeps form coordinates at 230 × 50"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Explorer · Choose application picker keeps its layout at 230 × 50"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Choose server picker keeps its layout at 230 × 50"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Choose application picker keeps its layout at 230 × 50"
+      },
+      {
+        "Scenario": "FRM-013",
+        "Check": "Select servers picker keeps its layout at 230 × 50"
+      },
+      {
+        "Scenario": "FRM-012",
+        "Check": "Backspace clears the filter through returning matches"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "AUTH-01",
+    "Profile": "full",
+    "PassCondition": "Two sequential rejections preserve username, clear password, prompt explicit submission and keep edits masked.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-002",
+        "Check": "Password stays masked after editing"
+      },
+      {
+        "Scenario": "FRM-002",
+        "Check": "Explicit credential submission"
+      },
+      {
+        "Scenario": "FRM-002",
+        "Check": "Rejection reopens the credential prompt"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "AUTH-02",
+    "Profile": "full",
+    "PassCondition": "Foreground credentials block workspace switches.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-002",
+        "Check": "Credential prompt blocks workspace switching"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "AUTH-03",
+    "Profile": "inspection",
+    "PassCondition": "Serial initializers and sequential debug/cache/Confluence work have no artificial shared prompt. Identify whether background prompt branch is reachable.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-010",
+        "Check": "Sequential retry waits behind the confirmation"
+      },
+      {
+        "Scenario": "FRM-010",
+        "Check": "Retry resumes after dismissing the confirmation"
+      }
+    ],
+    "Gap": "Source inspection is needed for initializer ordering and background reachability."
+  },
+  {
+    "Id": "AUTH-04",
+    "Profile": "full",
+    "PassCondition": "Loopback success, cache reuse, expiry, timeout, delayed and cancelled requests, connection refusal, malformed responses and HTTP errors preserve request scope and credential lifetime.",
+    "Evidence": [
+      {
+        "Scenario": "FRM-002",
+        "Check": "Explicit credential submission"
+      },
+      {
+        "Scenario": "FRM-004",
+        "Check": "Request Confluence metadata"
+      },
+      {
+        "Scenario": "FRM-004",
+        "Check": "Parse and persist Confluence metadata"
+      },
+      {
+        "Scenario": "FRM-004",
+        "Check": "Reuse metadata cache after restart"
+      },
+      {
+        "Scenario": "FRM-006",
+        "Check": "Timeout closes the request"
+      },
+      {
+        "Scenario": "FRM-006",
+        "Check": "Delayed expiry asks for explicit replacement"
+      },
+      {
+        "Scenario": "FRM-006",
+        "Check": "Malformed metadata does not populate the cache"
+      },
+      {
+        "Scenario": "FRM-007",
+        "Check": "Exit cancels the in-flight request"
+      },
+      {
+        "Scenario": "FRM-008",
+        "Check": "Connection refusal leaves no metadata"
+      },
+      {
+        "Scenario": "FRM-009",
+        "Check": "HTTP error leaves no metadata"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "KEY-01",
+    "Profile": "full",
+    "PassCondition": "Navigation, Help, New search, Cancel and Details have consistent bindings, availability, footer hints and actions. Alt+J cancels the current operation and Alt+Shift+J cancels the highlighted Activity batch by default. Contextual Help provides cancellation buttons. KEY-03 covers Windows Terminal forwarding.",
+    "Evidence": [
+      {
+        "Scenario": "STR-003",
+        "Check": "Cancel with partial results"
+      },
+      {
+        "Scenario": "LIF-012",
+        "Check": "Default Alt+J requests cancellation"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "F10 confirms exit during a search"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Cancel search from Help"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Compact Search details retain full path"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Clear compact Activity from the keyboard"
+      },
+      {
+        "Scenario": "SRCH-001",
+        "Check": "Advertise only available Search commands"
+      },
+      {
+        "Scenario": "EXP-005",
+        "Check": "Workspace cycling and empty Activity hints"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Explorer loading Help lists only available commands"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Explorer shortcut cancels the load and restores idle commands"
+      },
+      {
+        "Scenario": "ACT-006",
+        "Check": "Active Activity advertises its contextual commands"
+      },
+      {
+        "Scenario": "ACT-006",
+        "Check": "Finished Activity withdraws cancellation commands"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "KEY-02",
+    "Profile": "contract",
+    "PassCondition": "Essential bindings remain available, reserved keys reject remapping, conflict messages name bindings, exclusive reuse and optional unbinding work.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "KEY-03",
+    "Profile": "desktop",
+    "PassCondition": "Windows Terminal forwards default shortcuts and F6 variants, with reliable alternatives documented for intercepted keys.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "SHELL-01",
+    "Profile": "inspection",
+    "PassCondition": "Project roles, presentation isolation, native Hex1b widgets and batching hold. No idle loops, forks or production package additions.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "SHELL-02",
+    "Profile": "full",
+    "PassCondition": "Alternate screen, persistent navigation, footer, centered forms and full-space tables work with semantic green/cyan, noncolor indicators and mouse off.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-002",
+        "Check": "160 × 45"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "80 × 24"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Apply semantic overrides with mouse off and visible focus"
+      },
+      {
+        "Scenario": "LIF-006",
+        "Check": "Keep terminal mouse reporting disabled"
+      },
+      {
+        "Scenario": "EXP-005",
+        "Check": "Explorer table fills the terminal width"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Search table fills the compact terminal width"
+      },
+      {
+        "Scenario": "ACT-006",
+        "Check": "Activity table fills the terminal width"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-03",
+    "Profile": "full",
+    "PassCondition": "Global work and completion/failure indicators stay visible until visited without changing focus. Percentages require reliable totals.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-012",
+        "Check": "Escape at workspace root leaves search active"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Directory progress stays visible in Search before ok"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Directory progress stays visible in Search before fail"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Explorer unread indicator persists until visited after ok"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Explorer unread indicator persists until visited after fail"
+      },
+      {
+        "Scenario": "LIF-012",
+        "Check": "Background search completion stays unread until visited"
+      },
+      {
+        "Scenario": "ACT-006",
+        "Check": "Background file completion stays unread until visited"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-04",
+    "Profile": "full",
+    "PassCondition": "Open draft retains navigation and actions through four target geometries and undersized recovery.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-002",
+        "Check": "160 × 45"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "120 × 35"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "100 × 30"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "80 × 24"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Recover from undersized terminal"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach form submit at 160 × 45"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach Help and workspace actions at 160 × 45"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach form submit at 120 × 35"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach Help and workspace actions at 120 × 35"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach form submit at 100 × 30"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach Help and workspace actions at 100 × 30"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach form submit at 80 × 24"
+      },
+      {
+        "Scenario": "LIF-002",
+        "Check": "Reach Help and workspace actions at 80 × 24"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-05",
+    "Profile": "full",
+    "PassCondition": "Long filenames and meaningful suffix remain visible, provider columns adapt, details show full path by size and footer hints stay whole.",
+    "Evidence": [
+      {
+        "Scenario": "EXP-003",
+        "Check": "Long path at 160 columns"
+      },
+      {
+        "Scenario": "EXP-003",
+        "Check": "Long path at 120 columns"
+      },
+      {
+        "Scenario": "EXP-003",
+        "Check": "Long path at 100 columns"
+      },
+      {
+        "Scenario": "EXP-003",
+        "Check": "Long path at 80 columns"
+      },
+      {
+        "Scenario": "EXP-003",
+        "Check": "Compact Explorer filename retains its suffix"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Compact Search keeps filename and commands visible"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Compact Search details retain full path"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Compact Activity keeps status and filename visible"
+      },
+      {
+        "Scenario": "SRCH-009",
+        "Check": "Clear compact Activity from the keyboard"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-06",
+    "Profile": "full",
+    "PassCondition": "Redirected startup returns actionable stderr, nonzero and no UI.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-005",
+        "Check": "Redirected startup rejected"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-07",
+    "Profile": "full",
+    "PassCondition": "Invalid config and unsupported terminals fail before UI startup with actionable stderr.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-008",
+        "Check": "Unsupported terminal rejected"
+      },
+      {
+        "Scenario": "LIF-013",
+        "Check": "Invalid option rejected"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-08",
+    "Profile": "smoke",
+    "PassCondition": "F10 and Ctrl+C offer explicit confirmation, default Enter and Escape stay, and normal shutdown exits successfully.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-001",
+        "Check": "Explicit shutdown choices"
+      },
+      {
+        "Scenario": "LIF-001",
+        "Check": "Exit Serara"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-09",
+    "Profile": "full",
+    "PassCondition": "Exit reports actual counts for searches, directory loads, opening/queued files and authentication.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-003",
+        "Check": "Count the outstanding credential prompt"
+      },
+      {
+        "Scenario": "LIF-011",
+        "Check": "Count overlapping search and file work"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Shutdown reports its outstanding directory load"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-10",
+    "Profile": "full",
+    "PassCondition": "Shutdown closes submission, cancels pending work and reports progress. At five seconds default Continue waiting precedes Force exit with a distinct outcome.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-004",
+        "Check": "Stalled file is outstanding"
+      },
+      {
+        "Scenario": "LIF-004",
+        "Check": "Force exit waits and defaults to continuing"
+      },
+      {
+        "Scenario": "LIF-004",
+        "Check": "Force exit yields distinct status"
+      },
+      {
+        "Scenario": "LIF-011",
+        "Check": "Shutdown clears queued work and disables navigation"
+      },
+      {
+        "Scenario": "LIF-011",
+        "Check": "Drain overlapping work without dispatch"
+      },
+      {
+        "Scenario": "EXP-006",
+        "Check": "Shutdown cancels the outstanding directory enumeration"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-11",
+    "Profile": "full",
+    "PassCondition": "Normal, cancelled and recoverable failure exits restore shell contents, cursor, styles, input and mouse modes and subsequent shell input/output.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-006",
+        "Check": "Restore parent terminal modes"
+      },
+      {
+        "Scenario": "LIF-006",
+        "Check": "Parent shell accepts input after Serara"
+      },
+      {
+        "Scenario": "LIF-009",
+        "Check": "Restore parent terminal modes"
+      },
+      {
+        "Scenario": "LIF-009",
+        "Check": "Parent shell accepts input after Serara"
+      },
+      {
+        "Scenario": "LIF-010",
+        "Check": "Restore parent terminal modes"
+      },
+      {
+        "Scenario": "LIF-010",
+        "Check": "Parent shell accepts input after Serara"
+      },
+      {
+        "Scenario": "LIF-014",
+        "Check": "Mouse reporting activates the Explorer workspace"
+      },
+      {
+        "Scenario": "LIF-014",
+        "Check": "Restore parent terminal modes"
+      },
+      {
+        "Scenario": "LIF-014",
+        "Check": "Parent shell accepts input after Serara"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-12",
+    "Profile": "desktop",
+    "PassCondition": "Owned Windows Terminal window shows actual shell restoration after normal shutdown, cancellation, recovery and force.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "VER-01",
+    "Profile": "full",
+    "PassCondition": "CLI doctor, selection, seed, output, ZIP, absolute supplied build, cleanup and exit codes work with isolated workspaces.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "VER-02",
+    "Profile": "full",
+    "PassCondition": "Local fixtures have authored dates, seeded data, independent expectations, loopback, ZIPs, Unicode, nested roots and editor recordings. Live verification uses an independently reviewed approved read-only fixture.",
+    "Evidence": [
+      {
+        "Scenario": "ACT-001",
+        "Check": "Editor and archive arguments"
+      },
+      {
+        "Scenario": "FRM-002",
+        "Check": "Explicit credential submission"
+      },
+      {
+        "Scenario": "ACT-007",
+        "Check": "Access denied"
+      }
+    ],
+    "Gap": "The local fixture denies access via an NTFS ACL. The approved read-only live fixture still needs evidence."
+  },
+  {
+    "Id": "VER-03",
+    "Profile": "stress",
+    "PassCondition": "Repeat comparable workloads and retain startup, idle CPU/memory, first result, throughput, limit, cancellation, file concurrency, shutdown and memory across sessions with baseline differences.",
+    "Evidence": [
+      {
+        "Scenario": "STR-001",
+        "Check": "Repeat saturated search"
+      },
+      {
+        "Scenario": "STR-001",
+        "Check": "Filter large listing"
+      },
+      {
+        "Scenario": "STR-002",
+        "Check": "Saturate five file-operation slots"
+      },
+      {
+        "Scenario": "STR-002",
+        "Check": "Drain all queued dispatches"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Cancel with partial results"
+      },
+      {
+        "Scenario": "STR-004",
+        "Check": "Complete full scan"
+      },
+      {
+        "Scenario": "STR-005",
+        "Check": "Complete full scan"
+      }
+    ],
+    "Gap": "Compare against a second run with the same workload, seed, build and environment in the offline assessment."
+  },
+  {
+    "Id": "VER-04",
+    "Profile": "controls",
+    "PassCondition": "Incorrect counts, invalid configuration, unexpected exit, missing evidence, timeout, invalid operator import, and incomplete or inconsistent restart, checkpoint, cast, receipt or measurement evidence fail for their assigned reasons.",
+    "Evidence": [
+      {
+        "Scenario": "CTL-001",
+        "Check": "Intentional wrong result count"
+      },
+      {
+        "Scenario": "CTL-002",
+        "Check": "Invalid configuration rejects startup"
+      },
+      {
+        "Scenario": "CTL-003",
+        "Check": "Scenario execution"
+      },
+      {
+        "Scenario": "CTL-004",
+        "Check": "Evidence validation"
+      },
+      {
+        "Scenario": "CTL-005",
+        "Check": "Scenario execution"
+      },
+      {
+        "Scenario": "CTL-008",
+        "Check": "Evidence validation"
+      },
+      {
+        "Scenario": "CTL-009",
+        "Check": "Evidence validation"
+      },
+      {
+        "Scenario": "CTL-006",
+        "Check": "Placeholder import rejected"
+      },
+      {
+        "Scenario": "CTL-007",
+        "Check": "Evidence validation"
+      },
+      {
+        "Scenario": "CTL-010",
+        "Check": "Reused observations rejected"
+      },
+      {
+        "Scenario": "CTL-011",
+        "Check": "Evidence validation"
+      },
+      {
+        "Scenario": "CTL-012",
+        "Check": "Evidence validation"
+      },
+      {
+        "Scenario": "CTL-013",
+        "Check": "Evidence validation"
+      },
+      {
+        "Scenario": "CTL-014",
+        "Check": "Evidence validation"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "VER-05",
+    "Profile": "inspection",
+    "PassCondition": "Offline report, replay, relative checkpoint links, timings, binary hashes, reproduction and fail evidence survive ZIP extraction.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "VER-06",
+    "Profile": "desktop",
+    "PassCondition": "Owned Windows Terminal and editor exercise key forwarding, resize, real document rendering and restoration with screenshot and representative video.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "VER-07",
+    "Profile": "live",
+    "PassCondition": "Explicit read-only authorization and approved data exercise corporate interoperability with operator observations.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "VER-08",
+    "Profile": "review",
+    "PassCondition": "Independent reviewer challenges oracles and evidence, reproduces representative cases and verifies final gates.",
+    "Evidence": [],
+    "Gap": "No mapped evidence for this requirement."
+  },
+  {
+    "Id": "SHELL-13",
+    "Profile": "full",
+    "PassCondition": "Force exit returns a distinct status and leaves the alternate screen while an NTFS-oplock-stalled file open remains outstanding.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-004",
+        "Check": "Stalled file is outstanding"
+      },
+      {
+        "Scenario": "LIF-004",
+        "Check": "Force exit waits and defaults to continuing"
+      },
+      {
+        "Scenario": "LIF-004",
+        "Check": "Force exit yields distinct status"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SHELL-14",
+    "Profile": "full",
+    "PassCondition": "Normal shutdown restores prior parent-shell contents, cursor, styles and terminal modes and the parent accepts the next command.",
+    "Evidence": [
+      {
+        "Scenario": "LIF-006",
+        "Check": "Restore parent terminal modes"
+      },
+      {
+        "Scenario": "LIF-006",
+        "Check": "Parent shell accepts input after Serara"
+      }
+    ],
+    "Gap": null
+  },
+  {
+    "Id": "SRCH-14",
+    "Profile": "stress",
+    "PassCondition": "A search cancelled through default Alt+J or the Help action with three streamed results retains those results and reports Cancelled.",
+    "Evidence": [
+      {
+        "Scenario": "STR-003",
+        "Check": "Cancel with partial results"
+      },
+      {
+        "Scenario": "STR-003",
+        "Check": "Cancel search from Help"
+      }
+    ],
+    "Gap": null
+  }
+]

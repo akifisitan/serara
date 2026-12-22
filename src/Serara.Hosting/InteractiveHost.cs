@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Hosting;
+using Serara.Console;
 
 namespace Serara.Hosting;
 
@@ -6,6 +7,21 @@ public static class InteractiveHost
 {
     public static int Run(Func<IHost> createHost)
     {
+        if (
+            System.Console.IsInputRedirected
+            || System.Console.IsOutputRedirected
+            || string.Equals(
+                Environment.GetEnvironmentVariable("TERM"),
+                "dumb",
+                StringComparison.OrdinalIgnoreCase
+            )
+        )
+        {
+            System.Console.Error.WriteLine(
+                "Serara requires an interactive terminal. Run it in Windows Terminal without redirection."
+            );
+            return 1;
+        }
         var failure = new ApplicationFailure();
         try
         {
@@ -32,17 +48,6 @@ public static class InteractiveHost
             }
         }
 
-        if (!System.Console.IsInputRedirected)
-        {
-            while (System.Console.KeyAvailable)
-            {
-                _ = System.Console.ReadKey(intercept: true);
-            }
-
-            System.Console.WriteLine("Press Enter to exit.");
-            _ = System.Console.ReadLine();
-        }
-
-        return 1;
+        return failure.Exception is ForcedExitException ? 2 : 1;
     }
 }

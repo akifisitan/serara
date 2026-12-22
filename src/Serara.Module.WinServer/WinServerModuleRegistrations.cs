@@ -10,9 +10,9 @@ public static class WinServerModuleRegistrations
     public static IServiceCollection AddWinServerModule(this IServiceCollection services)
     {
         services.AddSingleton<ISearchBackend, WinServerSearchBackend>();
-        services.AddScoped<WinServerSearchRequestPreparation>();
+        services.AddSingleton<WinServerSearchRequestPreparation>();
         services.AddSingleton<WinApplicationMetadataMemoryCache>();
-        services.AddScoped(sp => new WinApplicationMetadataProvider(
+        services.AddSingleton(sp => new WinApplicationMetadataProvider(
             sp.GetRequiredService<IWinApplicationMetadataLoader>(),
             sp.GetRequiredService<WinApplicationMetadataMemoryCache>()
         ));
@@ -27,11 +27,6 @@ public static class WinServerModuleRegistrations
             .AddOptions<WinServerSearchOptions>()
             .BindConfiguration(nameof(WinServerSearchOptions))
             .WithValidator<WinServerSearchOptions, WinServerSearchOptionsValidator>();
-
-        // File enumerator options
-        services
-            .AddOptions<FileEnumeratorOptions>()
-            .BindConfiguration($"{nameof(FileEnumeratorOptions)}");
 
         // Core contracts
         services.TryAddSingleton<IWinApplicationPathProvider, WinApplicationPathProvider>();

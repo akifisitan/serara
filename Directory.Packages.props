@@ -19,7 +19,7 @@
       Version="10.0.15"
     />
     <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.15" />
-    <PackageVersion Include="Vaerktojer.Spectre.Console" Version="0.0.1-upstream-0.57.2" />
+    <PackageVersion Include="Hex1b" Version="0.176.0" />
     <PackageVersion Include="ZLogger" Version="2.6.2" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="HtmlAgilityPack" Version="1.13.1" />

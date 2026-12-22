@@ -4,8 +4,6 @@ using Serara.Core.Configuration;
 using Serara.Files;
 using Serara.Options;
 using Serara.Search;
-using Serara.Tui;
-using Spectre.Console;
 
 namespace Serara.Hosting;
 
@@ -43,7 +41,6 @@ internal sealed class ConfigValidator
                 );
             }
 
-            AnsiConsole.MarkupLine($"[{Colors.Title}]Validating config...[/]");
             _logger.ZLogInformation($" Validating config...");
 
             var failures = _serviceProvider
@@ -94,27 +91,16 @@ internal sealed class ConfigValidator
                 }
             }
 
-            ClearInteractiveConsole();
-
             return true;
         }
         catch (Exception ex)
             when (ex is OptionsValidationException or AggregateOptionsValidationException)
         {
-            ClearInteractiveConsole();
-            AnsiConsole.MarkupLineInterpolated(
-                $"[{Colors.Error}]Application config has errors:{Environment.NewLine}{ex.Message}[/]"
+            System.Console.Error.WriteLine(
+                $"Application config has errors:{Environment.NewLine}{ex.Message}"
             );
             _logger.ZLogCritical(ex, $"Application config has errors");
             return false;
-        }
-    }
-
-    private static void ClearInteractiveConsole()
-    {
-        if (!System.Console.IsOutputRedirected)
-        {
-            AnsiConsole.Clear();
         }
     }
 }

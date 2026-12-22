@@ -5,12 +5,15 @@ namespace Serara.Module.WinServer;
 
 internal sealed class WinServerMetadataLoader : IWinApplicationMetadataLoader
 {
+    internal const int MaxAuthenticationAttempts = 3;
+
     private readonly ILogger<WinServerMetadataLoader> _logger;
-    private readonly CachedMetadataLoader _cachedMetadataLoader;
-    private readonly ConfluenceMetadataLoader _confluenceMetadataLoader;
+    private readonly IWinApplicationMetadataLoader _localDebugMetadataLoader;
+    private readonly IWinApplicationMetadataLoader _cachedMetadataLoader;
+    private readonly IWinApplicationMetadataLoader _remoteMetadataLoader;
+    private readonly Func<List<WinApplicationMetadata>, CancellationToken, Task> _storeCache;
     private readonly IAuthenticationHandler<BasicAuthCredential> _authenticationHandler;
     private readonly IConfluenceUserCredentialProvider _confluenceUserCredentialProvider;
-    private readonly LocalDebugMetadataLoader _localDebugMetadataLoader;
 
     public WinServerMetadataLoader(
         ILogger<WinServerMetadataLoader> logger,
@@ -20,12 +23,32 @@ internal sealed class WinServerMetadataLoader : IWinApplicationMetadataLoader
         IConfluenceUserCredentialProvider confluenceUserCredentialProvider,
         LocalDebugMetadataLoader localDebugMetadataLoader
     )
+        : this(
+            logger,
+            localDebugMetadataLoader,
+            cachedMetadataLoader,
+            confluenceMetadataLoader,
+            cachedMetadataLoader.StoreAsync,
+            authenticationHandler,
+            confluenceUserCredentialProvider
+        ) { }
+
+    internal WinServerMetadataLoader(
+        ILogger<WinServerMetadataLoader> logger,
+        IWinApplicationMetadataLoader localDebugMetadataLoader,
+        IWinApplicationMetadataLoader cachedMetadataLoader,
+        IWinApplicationMetadataLoader remoteMetadataLoader,
+        Func<List<WinApplicationMetadata>, CancellationToken, Task> storeCache,
+        IAuthenticationHandler<BasicAuthCredential> authenticationHandler,
+        IConfluenceUserCredentialProvider confluenceUserCredentialProvider
+    )
     {
         _logger = logger;
-        _cachedMetadataLoader = cachedMetadataLoader;
-        _confluenceMetadataLoader = confluenceMetadataLoader;
-        _authenticationHandler = authenticationHandler;
         _localDebugMetadataLoader = localDebugMetadataLoader;
+        _cachedMetadataLoader = cachedMetadataLoader;
+        _remoteMetadataLoader = remoteMetadataLoader;
+        _storeCache = storeCache;
+        _authenticationHandler = authenticationHandler;
         _confluenceUserCredentialProvider = confluenceUserCredentialProvider;
     }
 
@@ -51,25 +74,35 @@ internal sealed class WinServerMetadataLoader : IWinApplicationMetadataLoader
             return localCachedMetadata;
         }
 
-        while (true)
+        string? retryMessage = null;
+        for (var attempt = 1; attempt <= MaxAuthenticationAttempts; attempt++)
         {
             try
             {
                 var credentials = await _authenticationHandler
-                    .RequestCredentials(cancellationToken)
+                    .RequestCredentials(cancellationToken, retryMessage)
                     .ConfigureAwait(false);
 
                 _confluenceUserCredentialProvider.Set(
                     new ConfluenceUserCredential(credentials.Username, credentials.Password)
                 );
 
-                var confluenceMetadata = await _confluenceMetadataLoader
+                var confluenceMetadata = await _remoteMetadataLoader
                     .Load(cancellationToken)
                     .ConfigureAwait(false);
 
                 await CacheMetadata(confluenceMetadata, cancellationToken).ConfigureAwait(false);
 
                 return confluenceMetadata;
+            }
+            catch (ConfluenceInvalidCredentialError ex) when (attempt < MaxAuthenticationAttempts)
+            {
+                _logger.ZLogWarning(
+                    ex,
+                    $"Confluence authentication failed on attempt {attempt} of {MaxAuthenticationAttempts}"
+                );
+                retryMessage =
+                    $"Invalid credentials. Try again (attempt {attempt + 1} of {MaxAuthenticationAttempts}).";
             }
             catch (ConfluenceError ex)
             {
@@ -85,6 +118,8 @@ internal sealed class WinServerMetadataLoader : IWinApplicationMetadataLoader
                 throw;
             }
         }
+
+        throw new ConfluenceInvalidCredentialError();
     }
 
     private async Task CacheMetadata(
@@ -94,9 +129,7 @@ internal sealed class WinServerMetadataLoader : IWinApplicationMetadataLoader
     {
         try
         {
-            await _cachedMetadataLoader
-                .StoreAsync(metadata.ToList(), cancellationToken)
-                .ConfigureAwait(false);
+            await _storeCache(metadata.ToList(), cancellationToken).ConfigureAwait(false);
         }
         catch (Exception ex)
         {

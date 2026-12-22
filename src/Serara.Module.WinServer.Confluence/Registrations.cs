@@ -14,15 +14,12 @@ public static class WinServerConfluenceRegistrations
                 ConfluenceMetadataLoaderOptions,
                 ConfluenceMetadataLoaderOptionsValidator
             >();
-        services
-            .AddOptions<ConfluenceHttpClientFactoryOptions>()
-            .BindConfiguration($"ConfluenceOptions:{nameof(ConfluenceHttpClientFactoryOptions)}");
 
         services.AddConfluenceInfra();
         services.AddSingleton<ConfluenceMetadataLoader>();
         services.AddSingleton<CachedMetadataLoader>();
         services.AddSingleton<JsonFileStore>();
-        services.AddScoped<IWinApplicationMetadataLoader, WinServerMetadataLoader>();
+        services.AddSingleton<IWinApplicationMetadataLoader, WinServerMetadataLoader>();
         services.AddSingleton<LocalDebugMetadataLoader>();
 
         return services;

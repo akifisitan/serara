@@ -39,17 +39,30 @@ public sealed class WinServerSearchBackend
     )
     {
         var metadata = request.SelectedData;
+        var seen = new HashSet<string>(
+            OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal
+        );
         foreach (var serverName in request.SelectedServers)
         {
             if (request.SearchStrategy != WinServerSearchStrategy.ArchiveServersOnly)
             {
                 var path = _pathProvider.GetLiveServerLogPath(metadata, serverName);
                 await foreach (
-                    var item in DiscoverPath(path, request, progress, failure, cancellationToken)
+                    var item in DiscoverPath(
+                            path,
+                            serverName,
+                            request,
+                            progress,
+                            failure,
+                            cancellationToken
+                        )
                         .ConfigureAwait(false)
                 )
                 {
-                    yield return item;
+                    if (seen.Add(item.Entry.FilePath))
+                    {
+                        yield return item;
+                    }
                 }
             }
 
@@ -60,11 +73,21 @@ public sealed class WinServerSearchBackend
             {
                 var path = _pathProvider.GetArchiveServerLogPath(metadata, serverName);
                 await foreach (
-                    var item in DiscoverPath(path, request, progress, failure, cancellationToken)
+                    var item in DiscoverPath(
+                            path,
+                            serverName,
+                            request,
+                            progress,
+                            failure,
+                            cancellationToken
+                        )
                         .ConfigureAwait(false)
                 )
                 {
-                    yield return item;
+                    if (seen.Add(item.Entry.FilePath))
+                    {
+                        yield return item;
+                    }
                 }
             }
         }
@@ -82,57 +105,88 @@ public sealed class WinServerSearchBackend
 
         var matcher = new StringContainsMatcher(request.SearchPattern);
         var filter = new ZipArchiveEntryFilter(request.StartTime, request.EndTime);
+        var filterText = $"{item.ApplicationName} {item.ServerName}";
 
-        switch (item.Entry)
+        try
         {
-            case ZipFileEntryWrapper entry:
-                await foreach (
-                    var result in _zipFileSearcher
-                        .SearchInZip(
+            switch (item.Entry)
+            {
+                case ZipFileEntryWrapper entry:
+                    var matchedEntries = new HashSet<string>(StringComparer.Ordinal);
+                    await foreach (
+                        var result in _zipFileSearcher
+                            .SearchInZip(
+                                entry,
+                                matcher,
+                                filter,
+                                x => ReportProgress(progress, x),
+                                HeartbeatIntervalMs,
+                                cancellationToken
+                            )
+                            .ConfigureAwait(false)
+                    )
+                    {
+                        if (!matchedEntries.Add(result.RelativeFilePathInZip))
+                        {
+                            continue;
+                        }
+                        var source = new WinServerZipSearchSource(
                             entry,
-                            matcher,
-                            filter,
-                            x => ReportProgress(progress, x),
-                            HeartbeatIntervalMs,
-                            cancellationToken
+                            result,
+                            item.ApplicationName
+                        );
+                        yield return new ModuleSearchResult<WinServerSearchSource>(
+                            GetPath(source),
+                            source
                         )
-                        .ConfigureAwait(false)
-                )
-                {
-                    var source = new WinServerZipSearchSource(entry, result, item.ApplicationName);
-                    yield return new ModuleSearchResult<WinServerSearchSource>(
-                        GetPath(source),
-                        source
-                    );
-                }
-                break;
-            case LogFileEntryWrapper entry:
-                await foreach (
-                    var result in _fileSearcher
-                        .SearchInFile(
+                        {
+                            FilterText = filterText,
+                        };
+                    }
+                    break;
+                case LogFileEntryWrapper entry:
+                    var matched = false;
+                    await foreach (
+                        var result in _fileSearcher
+                            .SearchInFile(
+                                entry,
+                                matcher,
+                                x => ReportProgress(progress, x),
+                                HeartbeatIntervalMs,
+                                cancellationToken
+                            )
+                            .ConfigureAwait(false)
+                    )
+                    {
+                        if (matched)
+                        {
+                            continue;
+                        }
+                        matched = true;
+                        var source = new WinServerLogSearchSource(
                             entry,
-                            matcher,
-                            x => ReportProgress(progress, x),
-                            HeartbeatIntervalMs,
-                            cancellationToken
+                            result,
+                            item.ApplicationName
+                        );
+                        yield return new ModuleSearchResult<WinServerSearchSource>(
+                            GetPath(source),
+                            source
                         )
-                        .ConfigureAwait(false)
-                )
-                {
-                    var source = new WinServerLogSearchSource(entry, result, item.ApplicationName);
-                    yield return new ModuleSearchResult<WinServerSearchSource>(
-                        GetPath(source),
-                        source
+                        {
+                            FilterText = filterText,
+                        };
+                    }
+                    break;
+                default:
+                    throw new NotSupportedException(
+                        $"Unsupported WinServer entry '{item.Entry.GetType()}'."
                     );
-                }
-                break;
-            default:
-                throw new NotSupportedException(
-                    $"Unsupported WinServer entry '{item.Entry.GetType()}'."
-                );
+            }
         }
-
-        progress(new SearchWorkFinished(item.DisplayName, Stopwatch.GetElapsedTime(started)));
+        finally
+        {
+            progress(new SearchWorkFinished(item.DisplayName, Stopwatch.GetElapsedTime(started)));
+        }
     }
 
     protected override async Task<string> Materialize(
@@ -151,6 +205,7 @@ public sealed class WinServerSearchBackend
 
     private async IAsyncEnumerable<WinServerSearchWorkItem> DiscoverPath(
         string path,
+        string serverName,
         WinServerSearchRequest request,
         Action<ModuleSearchProgress> progress,
         Action<Exception, string> failure,
@@ -194,6 +249,7 @@ public sealed class WinServerSearchBackend
             {
                 DisplayName = entry.FilePath,
                 Length = entry.Length,
+                ServerName = serverName,
             };
         }
     }

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Serara.Console/Serara.Console.csproj" />
+    <ProjectReference Include="../../src/Serara.Module.WinServer.Confluence/Serara.Module.WinServer.Confluence.csproj" />
+    <ProjectReference Include="../../src/Serara.Module.WinServer.Console/Serara.Module.WinServer.Console.csproj" />
+  </ItemGroup>
+</Project>

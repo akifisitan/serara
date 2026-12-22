@@ -30,7 +30,7 @@ internal sealed partial class WinServerSearchHistoryJsonSerializerContext : Json
 
 internal sealed class SearchHistory
 {
-    private const string capabilityId = "win-server-search";
+    private const string capabilityId = "win-server-search-v2";
 
     private readonly ISearchHistoryStore _store;
     private readonly ITimeProvider _timeProvider;

@@ -12,9 +12,9 @@
     <PackageReference Include="FluentValidation" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Serara.Tests" />
     <ProjectReference Include="..\Serara.Core\Serara.Core.csproj" />
     <ProjectReference Include="..\Serara.Module.WinServer\Serara.Module.WinServer.csproj" />
-    <ProjectReference Include="..\Serara.Options\Serara.Options.csproj" />
     <ProjectReference Include="..\Serara.Infra.Confluence\Serara.Infra.Confluence.csproj" />
   </ItemGroup>
 </Project>

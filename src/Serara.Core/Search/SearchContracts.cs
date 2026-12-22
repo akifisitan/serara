@@ -12,10 +12,16 @@ public abstract record SearchWorkItem
 
 public abstract record SearchSourceReference;
 
-public sealed record ModuleSearchResult(string Summary, SearchSourceReference Source);
+public sealed record ModuleSearchResult(string Summary, SearchSourceReference Source)
+{
+    public string FilterText { get; init; } = "";
+}
 
 public sealed record ModuleSearchResult<TSource>(string Summary, TSource Source)
-    where TSource : SearchSourceReference;
+    where TSource : SearchSourceReference
+{
+    public string FilterText { get; init; } = "";
+}
 
 public abstract record ModuleSearchProgress(string DisplayName);
 
@@ -94,7 +100,10 @@ public abstract class SearchBackend<TRequest, TWorkItem, TSource> : ISearchBacke
                 .ConfigureAwait(false)
         )
         {
-            yield return new ModuleSearchResult(result.Summary, result.Source);
+            yield return new ModuleSearchResult(result.Summary, result.Source)
+            {
+                FilterText = result.FilterText,
+            };
         }
     }
 

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serara terminal playback</title>
+<style>
+  body { margin: 2rem; font: 1rem system-ui, sans-serif; }
+  pre { background: #141820; color: #e9eef4; padding: 1rem; overflow: auto; min-height: 8rem; }
+  input[type=range] { width: min(55vw, 36rem); vertical-align: middle; }
+  li { margin: .4rem 0; }
+</style>
+<h1>Reconstructed terminal playback</h1>
+<p>Text frames sampled from the Hex1b terminal. <a href="terminal.cast">Asciinema recording</a></p>
+<button id="play" type="button">Play</button>
+<label>Seek <input id="seek" type="range" min="0" value="0" step="1"></label>
+<label>Speed
+  <select id="speed">
+    <option value=".5">0.5×</option>
+    <option value="1" selected>1×</option>
+    <option value="2">2×</option>
+    <option value="4">4×</option>
+  </select>
+</label>
+<output id="time" for="seek"></output>
+<pre id="screen"></pre>
+<h2>Checkpoints</h2>
+<ul id="checks"></ul>
+<script>
+  const { Frames: frames, Checks: checks } = /* RECORDING */;
+  const play = document.querySelector('#play');
+  const seek = document.querySelector('#seek');
+  const speed = document.querySelector('#speed');
+  const time = document.querySelector('#time');
+  const screen = document.querySelector('#screen');
+  const end = Math.max(frames.at(-1)?.Milliseconds ?? 0, ...checks.map(check => check.Milliseconds));
+  seek.max = end;
+  let position = 0;
+  let playing = false;
+  let previous = 0;
+  let animation;
+
+  function render(milliseconds) {
+    position = Math.max(0, Math.min(end, milliseconds));
+    const frame = frames.findLast(frame => frame.Milliseconds <= position) ?? frames[0];
+    seek.value = Math.floor(position);
+    time.value = `${(position / 1000).toFixed(2)} s`;
+    screen.textContent = frame?.Text ?? 'No terminal frames recorded.';
+  }
+
+  function tick(now) {
+    if (!playing) return;
+    if (previous) render(position + (now - previous) * Number(speed.value));
+    previous = now;
+    if (position >= end) pause();
+    else animation = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(animation);
+    play.textContent = 'Play';
+  }
+
+  play.addEventListener('click', () => {
+    if (playing) {
+      pause();
+      return;
+    }
+    if (position >= end) render(0);
+    playing = true;
+    play.textContent = 'Pause';
+    previous = 0;
+    animation = requestAnimationFrame(tick);
+  });
+  seek.addEventListener('input', () => {
+    pause();
+    render(Number(seek.value));
+  });
+  function followCheckpoint() {
+    pause();
+    render(Number(location.hash.slice(3)) || 0);
+  }
+  addEventListener('hashchange', followCheckpoint);
+  for (const check of checks) {
+    const row = document.createElement('li');
+    const jump = document.createElement('a');
+    jump.href = `#t=${check.Milliseconds}`;
+    jump.textContent = `${check.Verdict} ${check.Name}`;
+    const capture = document.createElement('a');
+    capture.href = check.Screen;
+    capture.textContent = 'Screen capture';
+    row.append(jump, `. Expected ${check.Expected}. Observed ${check.Observed}. `, capture);
+    if (check.Screenshot) {
+      const screenshot = document.createElement('a');
+      screenshot.href = check.Screenshot;
+      screenshot.textContent = 'Reconstructed terminal screenshot';
+      row.append(' · ', screenshot);
+    }
+    document.querySelector('#checks').append(row);
+  }
+  followCheckpoint();
+</script>
+</html>

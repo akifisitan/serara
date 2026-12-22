@@ -5,7 +5,8 @@ namespace Serara.Module.WinServer;
 public class ConfluenceError(string Message, bool IsRetryable = true)
     : MetadataLoadException(Message, IsRetryable);
 
-public sealed class ConfluenceInvalidCredentialError() : ConfluenceError("Invalid credentials");
+public sealed class ConfluenceInvalidCredentialError()
+    : ConfluenceError("Invalid credentials", IsRetryable: false);
 
 public sealed class ConfluenceUnauthorizedError()
     : ConfluenceError("You do not have access to this page", IsRetryable: false);

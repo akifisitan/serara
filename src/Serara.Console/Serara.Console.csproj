@@ -9,15 +9,13 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Options" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
-    <PackageReference Include="Vaerktojer.Spectre.Console" />
+    <PackageReference Include="Hex1b" ExcludeAssets="native" />
     <PackageReference Include="ZLogger" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Serara.Core\Serara.Core.csproj" />
-    <ProjectReference Include="..\Serara.Files\Serara.Files.csproj" />
-    <ProjectReference Include="..\Serara.Options\Serara.Options.csproj" />
-    <ProjectReference Include="..\Serara.History\Serara.History.csproj" />
-    <ProjectReference Include="..\Serara.Search\Serara.Search.csproj" />
-    <ProjectReference Include="..\Serara.Tui\Serara.Tui.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Serara.Tests" />
   </ItemGroup>
 </Project>

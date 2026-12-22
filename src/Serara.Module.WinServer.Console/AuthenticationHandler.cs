@@ -11,10 +11,16 @@ internal sealed class AuthenticationHandler : IAuthenticationHandler<BasicAuthCr
         _credentials = credentials;
     }
 
-    public async Task<BasicAuthCredential> RequestCredentials(CancellationToken cancellationToken)
+    public async Task<BasicAuthCredential> RequestCredentials(
+        CancellationToken cancellationToken,
+        string? errorMessage = null
+    )
     {
-        var credentials = await _credentials.Run(cancellationToken).ConfigureAwait(false);
+        if (errorMessage is not null)
+        {
+            _credentials.Retry(errorMessage);
+        }
 
-        return credentials;
+        return await _credentials.Run(cancellationToken).ConfigureAwait(false);
     }
 }

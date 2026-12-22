@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>false</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Hex1b" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <ProjectReference Include="../../src/Serara.Hosting/Serara.Hosting.csproj" />
+    <Content Include="acceptance.json;playback.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

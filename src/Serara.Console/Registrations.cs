@@ -1,7 +1,6 @@
 using Serara.Files;
 using Serara.Options;
 using Serara.Search;
-using Serara.Tui;
 
 namespace Serara.Console;
 
@@ -12,51 +11,30 @@ public static class Registrations
         IConfiguration configuration
     )
     {
-        services.AddSeraraFiles();
-        services.AddSeraraSearch();
-        services.AddSeraraTui();
+        services.AddSeraraFiles(configuration);
+        services.AddSeraraSearch(configuration);
 
-        services
-            .AddOptions<FileSearchOptions>()
-            .BindConfiguration($"SearchOptions:{nameof(FileSearchOptions)}");
-        services
-            .AddOptions<ZipFileSearchOptions>()
-            .BindConfiguration($"SearchOptions:{nameof(ZipFileSearchOptions)}");
         services
             .AddOptions<SeraraConsoleAppOptions>()
             .Bind(configuration.GetSection(nameof(SeraraConsoleAppOptions)))
             .WithValidator<SeraraConsoleAppOptions, SeraraConsoleAppOptionsValidator>();
         services
-            .AddOptions<SearchExecutionOptions>()
-            .BindConfiguration($"SearchOptions:{nameof(SearchExecutionOptions)}");
-        services
-            .AddOptions<KeyBindingOptions>()
-            .BindConfiguration("KeyBindings")
-            .WithValidator<KeyBindingOptions, KeyBindingOptionsValidator>();
+            .AddOptions<UiOptions>()
+            .BindConfiguration("Ui")
+            .WithValidator<UiOptions, UiOptionsValidator>();
 
-        services.AddSingleton<IKeyRegistrationMapping, KeyRegistrationMapping>();
-        services.AddSingleton<KeyBindingSet>();
-        services.AddSingleton<KeyRegistrations>();
-        services.AddSingleton<IPromptAdapter, PromptAdapter>();
-        services.AddScoped<IConsoleInput, ConsoleInput>();
-
-        services.AddSingleton<MainView>();
-        services.AddSingleton<SearchResultsView>();
-        services.AddSingleton<SearchRunView>();
-        services.AddSingleton<OpenLogFileView>();
-        services.AddSingleton<FileExplorerView>();
-        services.AddSingleton<HelpView>();
-        services.AddSingleton<SearchResultsChannel>();
+        services.AddSingleton<DialogHost>();
+        services.AddSingleton<UiContext>();
+        services.AddSingleton<ActivityWorkspace>();
+        services.AddSingleton<IFileOpenService>(sp => sp.GetRequiredService<ActivityWorkspace>());
+        services.AddSingleton<SearchWorkspace>();
         services.AddSingleton(sp => new SeraraConsoleApplication(
-            sp.GetRequiredService<MainView>(),
-            sp.GetRequiredService<IViewManager>()
+            sp.GetRequiredService<UiContext>(),
+            sp.GetRequiredService<SearchWorkspace>(),
+            sp.GetRequiredService<ActivityWorkspace>(),
+            sp.GetServices<IInteractiveAction>(),
+            sp.GetServices<IConsoleInitializer>()
         ));
-
-        services.AddScoped<SearchRunOrchestrator>();
-        services.AddScoped<ISearchRun, SearchRun>();
-        services.AddScoped<ViewContext>();
-        services.AddScoped<IViewContext>(sp => sp.GetRequiredService<ViewContext>());
-
         return services;
     }
 }

@@ -14,7 +14,7 @@
   },
   "SearchOptions": {
     "SearchExecutionOptions": {
-      "StopSearchAfterFirstMatch": false,
+      "MaxSearchResults": 50,
       "NumConcurrentSearchOperations": 4,
       "QueueCapacityMultiplier": 2
     },

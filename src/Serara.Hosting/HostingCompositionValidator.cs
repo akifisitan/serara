@@ -6,21 +6,12 @@ namespace Serara.Hosting;
 
 internal sealed class HostingCompositionValidator : IModuleConfigurationValidator
 {
-    private readonly IServiceScopeFactory _scopeFactory;
-
-    public HostingCompositionValidator(IServiceScopeFactory scopeFactory)
-    {
-        _scopeFactory = scopeFactory;
-    }
-
     public string Name => "Hosting";
 
     public IReadOnlyList<string> Validate(IServiceProvider serviceProvider)
     {
-        using var scope = _scopeFactory.CreateScope();
-        var scopedProvider = scope.ServiceProvider;
-        var workflows = scopedProvider.GetServices<ISearchWorkflow>().ToList();
-        var actions = scopedProvider.GetServices<IInteractiveAction>().ToList();
+        var workflows = serviceProvider.GetServices<ISearchWorkflow>().ToList();
+        var actions = serviceProvider.GetServices<IInteractiveAction>().ToList();
         var backends = serviceProvider.GetServices<ISearchBackend>().ToList();
 
         List<string> errors = [];

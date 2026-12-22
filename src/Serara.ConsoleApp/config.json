@@ -6,18 +6,13 @@
   },
   "SeraraHistoryOptions": {
     "Enabled": true,
-    "FilePath": "search-history.json"
+    "FilePath": "search-history-v2.json"
   },
-  "KeyBindings": {
-    "NextView": { "Key": "RightArrow", "Modifiers": "Alt" },
-    "PreviousView": { "Key": "LeftArrow", "Modifiers": "Alt" },
-    "MainView": { "Key": "D1", "Modifiers": "Alt" },
-    "FileExplorerView": { "Key": "D2", "Modifiers": "Alt" },
-    "OpenLogView": { "Key": "D3", "Modifiers": "Alt" },
-    "HelpView": { "Key": "H", "Modifiers": "Alt" },
-    "Cancel": { "Key": "Escape", "Modifiers": "None" },
-    "RefreshResults": { "Key": "R", "Modifiers": "Alt" },
-    "OpenInExplorer": { "Key": "O", "Modifiers": "Alt" }
+  "Ui": {
+    "MouseEnabled": false,
+    "CompletedSessionLimit": 5,
+    "FileOperationConcurrency": 5,
+    "OpenConfirmationThreshold": 10
   },
   "WinServerModuleOptions": {
     "ArchiveServerBasePath": "",
@@ -26,7 +21,7 @@
   },
   "SearchOptions": {
     "SearchExecutionOptions": {
-      "StopSearchAfterFirstMatch": false,
+      "MaxSearchResults": 50,
       "NumConcurrentSearchOperations": 4,
       "QueueCapacityMultiplier": 2
     },

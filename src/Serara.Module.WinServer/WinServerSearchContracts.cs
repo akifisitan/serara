@@ -24,7 +24,10 @@ public sealed record WinServerSearchWorkItem(
     FileEntryWrapper Entry,
     string RelativePath,
     string ApplicationName
-) : SearchWorkItem;
+) : SearchWorkItem
+{
+    public string ServerName { get; init; } = "";
+}
 
 public abstract record WinServerSearchSource(string ApplicationName) : SearchSourceReference;
 

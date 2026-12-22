@@ -96,15 +96,18 @@ public sealed partial class ConfluenceMetadataLoader : IWinApplicationMetadataLo
             .Content.ReadAsStringAsync(cancellationToken)
             .ConfigureAwait(false);
 
-        var result = JsonSerializer.Deserialize(
-            content,
-            ConfluenceJsonSerializerContext.Default.SearchResponse
-        )
-            ?? throw new JsonException(
-                $"An error occurred while deserializing {content} into {nameof(ConfluenceJsonSerializerContext.Default.SearchResponse)}"
+        try
+        {
+            var result = JsonSerializer.Deserialize(
+                content,
+                ConfluenceJsonSerializerContext.Default.SearchResponse
             );
-
-        return result.Body.View.Value;
+            return result?.Body?.View?.Value ?? throw new ConfluenceInvalidPageFormatError();
+        }
+        catch (JsonException)
+        {
+            throw new ConfluenceInvalidPageFormatError();
+        }
     }
 
     private List<WinApplicationMetadata> ScrapeMetadata(string pageContent)
